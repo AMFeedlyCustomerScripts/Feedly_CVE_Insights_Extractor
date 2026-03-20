@@ -1,0 +1,46 @@
+# =============================================================================
+# Feedly CVE Insights Extractor - Configuration Template
+# =============================================================================
+# Copy this file to config.yaml and fill in your values.
+# The script also accepts a .env file or environment variables.
+#
+# API Token priority: --token CLI arg > FEEDLY_API_KEY env var > .env file > this file
+# =============================================================================
+
+feedly:
+  # Your Feedly API token (Enterprise / Pro tier required for insights cards)
+  # Alternatively set via: export FEEDLY_API_KEY="your_token_here"
+  # or in a .env file:      FEEDLY_API_KEY=your_token_here
+  api_token: "YOUR_FEEDLY_API_TOKEN_HERE"
+
+  # Stream ID of the saved view in your Vulnerability Agent.
+  # Run the script with --list-streams to discover available IDs.
+  # Typical format: "user/USER_ID/tag/TAG_ID"
+  #
+  # Examples:
+  #   stream_id: "user/abc123/tag/global.saved"
+  #   stream_id: "user/abc123/tag/Critical Vulnerabilities"
+  stream_id: "user/USER_ID/tag/TAG_ID"
+
+# =============================================================================
+# Fetch settings
+# =============================================================================
+
+fetch:
+  # How far back to look for articles (in hours)
+  since_hours: 24
+
+  # Maximum number of articles to pull from the stream per run
+  max_articles: 200
+
+# =============================================================================
+# Output settings
+# =============================================================================
+
+output:
+  # Output file path (leave blank to print summary to console)
+  # file: "cve_insights_report.json"
+  file: ""
+
+  # Output format: json | markdown | csv
+  format: "json"
